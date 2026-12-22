@@ -25,7 +25,9 @@ textarea{min-height:130px;resize:vertical}small{color:#aebbd2;font-weight:400}
 <div class="eyebrow">MAHMOOD DAMGHANI / PROJECT</div>
 <h1 data-fa="ثبت پروژه و درخواست ادیت" data-en="Submit an editing project">ثبت پروژه و درخواست ادیت</h1>
 <p data-fa="جزئیات پروژه را بنویسید تا برای بررسی و هماهنگی با شما تماس بگیرم. فیلدهای ستاره‌دار ضروری هستند." data-en="Share your project details so I can review them and get in touch. Fields marked with an asterisk are required.">جزئیات پروژه را بنویسید تا برای بررسی و هماهنگی با شما تماس بگیرم. فیلدهای ستاره‌دار ضروری هستند.</p>
-<form id="project">
+<form id="project" name="project-request" method="POST" action="https://mahmood-damghani-portfolio.netlify.app/project-drive.html">
+<input type="hidden" name="form-name" value="project-request">
+<input type="hidden" name="subject" value="Portfolio project request">
 <label><span data-fa="نام و نام خانوادگی *" data-en="Name *">نام و نام خانوادگی *</span><input name="name" autocomplete="name" required maxlength="120"></label>
 <label><span data-fa="ایمیل *" data-en="Email *">ایمیل *</span><input name="email" type="email" autocomplete="email" required maxlength="254" dir="ltr"></label>
 <label><span data-fa="آیدی تلگرام" data-en="Telegram ID">آیدی تلگرام</span><input name="telegram" maxlength="80" dir="ltr"><small data-fa="اختیاری" data-en="Optional">اختیاری</small></label>
@@ -43,14 +45,5 @@ const root=document.documentElement,form=document.querySelector('#project'),stat
 function language(l){root.lang=l;root.dir=l==='fa'?'rtl':'ltr';document.querySelectorAll('[data-fa]').forEach(e=>e.textContent=e.dataset[l]);document.querySelector('#lang').textContent=l==='fa'?'EN':'فارسی';try{localStorage.setItem('md_lang',l)}catch(e){}}
 let initial='en';try{const saved=localStorage.getItem('md_lang');if(saved==='fa'||saved==='en')initial=saved}catch(e){}language(initial);
 document.querySelector('#lang').onclick=()=>{status.textContent='';language(root.lang==='fa'?'en':'fa')};
-form.addEventListener('submit',async e=>{
- e.preventDefault();const fa=root.lang==='fa',button=form.querySelector('button');button.disabled=true;status.className='full';status.textContent=fa?'در حال ارسال…':'Sending…';
- try{
-  if(location.protocol==='file:')throw Error('offline');
-  const res=await fetch('send-project.php',{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-  const data=await res.json();if(!res.ok||!data.ok)throw Error('send');
-  status.textContent=fa?'درخواست شما ارسال شد. سپاسگزارم.':'Your request was sent. Thank you.';form.reset();
- }catch(err){status.classList.add('error');status.textContent=fa?'ارسال انجام نشد. لطفاً بعداً تلاش کنید یا به mahmooddamghani@gmail.com ایمیل بزنید.':'Sending failed. Please try again later or email mahmooddamghani@gmail.com.'}
- finally{button.disabled=false}
-});
+form.addEventListener('submit',()=>{const button=form.querySelector('button');button.disabled=true;status.textContent=root.lang==='fa'?'در حال ارسال…':'Sending…'});
 </script></body></html>
